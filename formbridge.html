@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="설계 피드백을 AI가 실제 CAD 대안으로 만들고, Quest에서 비교·채택한 결과를 회의록과 최종 CAD로 남겼습니다.">
+  <meta name="theme-color" content="#ffffff">
+  <title>FormBridge · XR 설계 회의 · Juyoung Lee</title>
+  <link rel="icon" href="assets/mark.png">
+  <link rel="stylesheet" href="style.css?v=formbridge-10">
+  <link rel="alternate" hreflang="ko" href="formbridge.html">
+  <link rel="alternate" hreflang="en" href="en/formbridge.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">JL</span><span>Juyoung Lee</span></a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="index.html#about" lang="en">About</a>
+        <a href="cv.html" lang="en">CV</a>
+        <a href="index.html#work" lang="en">Projects</a>
+      </nav>
+      <div class="languages" role="group" aria-label="언어 선택"><span lang="ko" aria-current="true">한국어</span><a data-language-link href="en/formbridge.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a></div>
+    </div>
+  </header>
+  <main class="case shell formbridge-case" id="main">
+    <a class="back-link" href="index.html#work">프로젝트 목록</a>
+    <header class="case-head">
+      <p class="eyebrow">CG&amp;I × KAIST · 2026 XR·AI 윈터스쿨 해커톤</p>
+      <h1 class="case-title">FormBridge</h1>
+      <p class="case-lede"><strong>모호한 설계 피드백을, 함께 비교할 수 있는 CAD 대안으로</strong><br>“각도를 조금 줄여 주세요”라는 말에서 서로 다른 형상을 떠올리는 문제에 주목했습니다. 김찬이와 2인 팀으로, 발화와 가리킨 위치를 AI가 CAD 후보로 구체화하고 Quest에서 함께 비교·선택하는 설계 회의 프로토타입을 만들었습니다.</p>
+      <dl class="case-meta">
+        <div><dt>기간</dt><dd>2026.11</dd></div>
+        <div><dt>팀</dt><dd>이주영(전산학부) · 김찬이(전기및전자공학부)</dd></div>
+        <div><dt>도구</dt><dd>Unity · Quest · FastAPI · Qwen3-VL · OpenSCAD</dd></div>
+      </dl>
+    </header>
+    <figure class="case-figure">
+      <img src="assets/formbridge-quest-demo.gif" alt="Quest에서 실물 휴대폰 거치대, 현재 CAD, 두 수정 후보를 비교하는 시연">
+      <figcaption>실제 Quest 시연에서 실물 휴대폰 거치대 옆에 현재 CAD와 주황색·보라색 수정 후보를 표시한 장면입니다.</figcaption>
+    </figure>
+    <div class="case-text">
+      <section class="formbridge-award" id="award">
+        <div><p class="eyebrow">Award · 2026.11</p><h2>KISTI Open XR 융합연구단 단장상</h2><p><strong>2026 XR·AI 윈터스쿨 해커톤 · CG&amp;I × KAIST</strong></p><p>CG&amp;I × KAIST 해커톤에서 FormBridge로 수상했습니다. 공개 저장소의 수상 사진과 실제 시연으로 프로젝트를 확인할 수 있습니다.</p><a class="study-source" href="assets/formbridge-award.jpg">수상 사진 원본 보기</a></div>
+        <img src="assets/formbridge-award.jpg" alt="한국과학기술정보연구원(KISTI) Open XR 융합연구단 단장상 수상 사진" loading="lazy">
+      </section>
+      <section id="capture"><h2>발화와 “이 부분”을 함께 기록</h2><p>사용자의 수정 요청에 현재 CAD 버전과 Ray로 선택한 표면 좌표, 이미지, 모델 배치를 연결했습니다. 회의 전체의 전사와 수정 요청 구간을 구분해 어떤 모델의 어느 부위를 바꾸려는지 함께 보존합니다.</p></section>
+      <section id="compare"><h2>AI의 해석을 실제 형상으로 비교</h2><p>로컬 Qwen3-VL이 요청을 해석하고 OpenSCAD가 허용된 파라미터 범위 안에서 실제 CAD를 생성합니다. 현재 모델과 후보 A·B를 나란히 표시하고, 사람이 차이를 확인한 뒤 진행자가 채택하면 다음 CAD 버전으로 반영합니다.</p></section>
+      <section id="share"><h2>서로 다른 기기를 같은 책상에 맞추기</h2><p>여러 Quest의 추적 원점을 맞추기 위해 A4 네 모서리를 같은 순서로 등록하는 공통 좌표를 사용했습니다. 선택 지점과 후보 제안을 공유하고, 검토 중에는 모델 이동과 새 요청을 잠가 같은 기준에서 논의하도록 했습니다.</p></section>
+      <figure class="analysis-evidence">
+        <img src="assets/formbridge-minutes.jpg" alt="후보 B 채택 기록과 65도에서 50도로 수정된 CAD 코드가 표시된 FormBridge 회의록" loading="lazy">
+        <figcaption>실제 출력 예시: 60°·50° 후보를 비교해 B를 채택한 기록과 viewing_angle을 65°에서 50°로 바꾼 CAD가 회의록에 함께 표시됩니다.</figcaption>
+      </figure>
+      <section class="study-summary" id="results"><h2>회의의 결정을 결과 파일까지 연결</h2><p>회의 종료 후 전체 전사, 선택 기록, 버전별 CAD와 최종 SCAD·STL·GLB를 회의록과 함께 내보냅니다. 실제 파라미터 변경은 저장된 설계 기록에서 가져오고, 선택 이유가 발화에 없으면 미기록으로 남겨 AI가 근거를 만들어내지 않도록 했습니다.</p></section>
+      <section class="study-summary" id="next-steps"><h2>구현한 범위와 다음 연구 질문</h2><p>공개 프로토타입은 등받이 각도·앞턱 높이 등 7개 변수를 가진 파라미터형 휴대폰 거치대를 대상으로 동작합니다. 임의의 CAD를 자유롭게 편집하는 범용 시스템이나 사용자 성능 평가를 마친 제품은 아닙니다. 복수 대안이 설계 의도 이해와 합의 시간을 개선하는지, 결정 과정을 담은 회의록이 후속 작업에 도움이 되는지 비교 실험을 계획했습니다.</p><p>이 프로젝트의 중심은 AI가 답을 하나로 정하는 대신, 사람이 비교하고 판단할 수 있는 구체적인 선택지를 만드는 데 있습니다. 앞으로는 사용자의 의도를 더 잘 구분할 수 있는 대안을 고르는 방식도 탐구하려 합니다.</p></section>
+      <div class="case-links"><a href="https://github.com/leejuyoung0918/contextpin-xr">공개 저장소와 실행 가이드</a><a href="https://github.com/leejuyoung0918/contextpin-xr/raw/refs/heads/main/docs/media/formbridge-demo.mp4">전체 Quest 시연 영상</a><a href="https://github.com/leejuyoung0918/contextpin-xr/blob/main/docs/presentation/FormBridge_Presentation.pptx">발표 자료</a></div>
+    </div>
+    <nav class="case-next" aria-label="프로젝트 탐색">
+      <a href="reading-app.html" rel="prev">이전 프로젝트 · 읽기 연습 웹앱</a>
+      <a href="sbom.html" rel="next">다음 프로젝트 · SBOM 취약점 전파 가시화</a>
+    </nav>
+  </main>
+<script src="nav.js" defer></script>
+</body>
+</html>

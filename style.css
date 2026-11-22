@@ -107,7 +107,7 @@ img { display: block; max-width: 100%; }
 .section-note { white-space: nowrap; }
 .project-list { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; }
 .project-row { position: relative; display: flex; flex-direction: column; grid-column: span 2; min-width: 0; background: var(--paper); padding: clamp(15px,1.7vw,24px); }
-.project-row:nth-child(-n+2),.project-row:nth-last-child(-n+2) { grid-column: span 3; }
+.project-row:nth-child(-n+2) { grid-column: span 3; }
 .preview { aspect-ratio: 1.84; width: 100%; overflow: hidden; background: var(--soft); }
 .preview img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease-out; }
 .preview.blind img,.preview.med img,.preview.reads img { object-fit: contain; }
@@ -145,7 +145,7 @@ img { display: block; max-width: 100%; }
   .profile-card { padding: 18px; }
   .topics { gap: 6px; }
   .project-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .project-row,.project-row:nth-child(-n+2),.project-row:nth-last-child(-n+2) { grid-column: auto; }
+  .project-row,.project-row:nth-child(-n+2) { grid-column: auto; }
 }
 @media (max-width: 650px) {
   html { scroll-padding-top: 69px; }
@@ -517,4 +517,16 @@ body:has(main.case) {
   .case .case-text h2 { margin-bottom: 8px; }
   .case .case-text p { font-size: .92rem; }
   .case .case-next { margin-top: 24px; }
+}
+
+/* FormBridge: actual demo, award evidence and scoped implementation narrative. */
+.case .case-text .formbridge-award { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); align-items: center; gap: 28px; border-top: 3px solid var(--ink); }
+.formbridge-award .eyebrow { margin-bottom: 10px; }
+.formbridge-award img { width: 100%; max-height: 300px; object-fit: contain; }
+.formbridge-case .case-text p { font-size: 1rem; }
+.formbridge-case .case-text p + p { margin-top: 12px; }
+.formbridge-case .case-figure figcaption,.formbridge-case .analysis-evidence figcaption,.formbridge-case .study-source,.formbridge-case .case-links a { font-size: .875rem; }
+.preview.formbridge img { object-fit: contain; }
+@media (max-width: 700px) {
+  .case .case-text .formbridge-award { grid-template-columns: 1fr; gap: 18px; }
 }

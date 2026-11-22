@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI turns design feedback into actual CAD alternatives. Quest users compare and adopt changes, then export the meeting minutes and final CAD.">
+  <meta name="theme-color" content="#ffffff">
+  <title>FormBridge · XR Design Review · Juyoung Lee</title>
+  <link rel="icon" href="../assets/mark.png">
+  <link rel="stylesheet" href="../style.css?v=formbridge-10">
+  <link rel="alternate" hreflang="ko" href="../formbridge.html">
+  <link rel="alternate" hreflang="en" href="formbridge.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">JL</span><span>Juyoung Lee</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#about" lang="en">About</a>
+        <a href="cv.html" lang="en">CV</a>
+        <a href="index.html#work" lang="en">Projects</a>
+      </nav>
+      <div class="languages" role="group" aria-label="Language"><a data-language-link href="../formbridge.html" lang="ko" hreflang="ko" aria-label="한국어로 보기">한국어</a><span lang="en" aria-current="true">EN</span></div>
+    </div>
+  </header>
+  <main class="case shell formbridge-case" id="main">
+    <a class="back-link" href="index.html#work">All projects</a>
+    <header class="case-head">
+      <p class="eyebrow">CG&amp;I × KAIST · 2026 XR·AI Winter School Hackathon</p>
+      <h1 class="case-title">FormBridge</h1>
+      <p class="case-lede"><strong>Turning ambiguous design feedback into CAD alternatives people can compare</strong><br>A request such as “reduce the angle a little” can mean different shapes to different people. In a two-person KAIST team, we built a design-review prototype that connects speech and pointing to AI-generated CAD alternatives for comparison and selection in Quest.</p>
+      <dl class="case-meta">
+        <div><dt>Date</dt><dd>Nov 2026</dd></div>
+        <div><dt>Team</dt><dd>Two-person KAIST team · Computer Science &amp; Electrical Engineering</dd></div>
+        <div><dt>Tools</dt><dd>Unity · Quest · FastAPI · Qwen3-VL · OpenSCAD</dd></div>
+      </dl>
+    </header>
+    <figure class="case-figure">
+      <img src="../assets/formbridge-quest-demo.gif" alt="Quest demo comparing a physical phone stand with the current CAD and two generated alternatives">
+      <figcaption>Actual Quest demo: the physical phone stand, current CAD and orange/purple alternatives are shown together on the desk.</figcaption>
+    </figure>
+    <div class="case-text">
+      <section class="formbridge-award" id="award">
+        <div><p class="eyebrow">Award · Nov 2026</p><h2>KISTI Open XR Convergence Research Group Director’s Award</h2><p><strong>2026 XR·AI Winter School Hackathon · CG&amp;I × KAIST</strong></p><p>FormBridge received this award at the CG&amp;I × KAIST hackathon. The public repository includes the award photograph and a recording of the working prototype.</p><a class="study-source" href="../assets/formbridge-award.jpg">View the original award photograph</a></div>
+        <img src="../assets/formbridge-award.jpg" alt="Photograph of the KISTI Open XR Convergence Research Group Director’s Award" loading="lazy">
+      </section>
+      <section id="capture"><h2>Record speech together with its target</h2><p>Each edit request connects the current CAD version with the selected surface coordinates, ray, image and model pose. The system distinguishes edit-request segments from the full meeting transcript, preserving which part of which model the speaker meant.</p></section>
+      <section id="compare"><h2>Compare interpretations as real geometry</h2><p>A local Qwen3-VL model interprets the request, and OpenSCAD generates actual geometry within registered parameter bounds. Users compare the current model with alternatives A and B. The facilitator’s selection becomes the next CAD version.</p></section>
+      <section id="share"><h2>Align different headsets to one desk</h2><p>Users register the same four A4-paper corners in order to establish a shared frame across Quest tracking origins. Selected points and candidate proposals are shared; model movement and new edit requests are locked during candidate review to preserve a common reference.</p></section>
+      <figure class="analysis-evidence">
+        <img src="../assets/formbridge-minutes.jpg" alt="FormBridge meeting minutes showing candidate B adoption and a CAD angle change from 65 to 50 degrees" loading="lazy">
+        <figcaption>Actual output: the minutes show a comparison of 60° and 50° alternatives, adoption of candidate B, and the corresponding CAD change from viewing_angle 65° to 50°.</figcaption>
+      </figure>
+      <section class="study-summary" id="results"><h2>Carry decisions into the deliverable files</h2><p>At the end of a meeting, the system exports transcripts, decisions, CAD history and final SCAD/STL/GLB files alongside the minutes. Parameter changes come from stored design records. If a reason was not stated, it remains unrecorded rather than being inferred by the AI.</p></section>
+      <section class="study-summary" id="next-steps"><h2>Implemented scope and the next research questions</h2><p>The public prototype supports a parametric phone stand with seven editable variables, including backrest angle and lip height. It is not a general-purpose editor for arbitrary CAD, and no human-subject performance results are reported. Planned comparisons ask whether multiple alternatives improve intent understanding and time to agreement, and whether decision-process minutes help subsequent work.</p><p>The central idea is to let AI make concrete alternatives that people can judge, rather than decide on a single answer for them. A future direction is selecting alternatives that better distinguish the user’s intended change.</p></section>
+      <div class="case-links"><a href="https://github.com/leejuyoung0918/contextpin-xr">Public repository and runbook</a><a href="https://github.com/leejuyoung0918/contextpin-xr/raw/refs/heads/main/docs/media/formbridge-demo.mp4">Full Quest demo video</a><a href="https://github.com/leejuyoung0918/contextpin-xr/blob/main/docs/presentation/FormBridge_Presentation.pptx">Presentation slides</a></div>
+    </div>
+    <nav class="case-next" aria-label="Project navigation">
+      <a href="reading-app.html" rel="prev">Previous project · Reading Practice Web App</a>
+      <a href="sbom.html" rel="next">Next project · SBOM Vulnerability Propagation</a>
+    </nav>
+  </main>
+<script src="../nav.js" defer></script>
+</body>
+</html>
